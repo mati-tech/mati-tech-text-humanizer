@@ -11,6 +11,7 @@ from app.core.config import get_settings
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 bearer_scheme = HTTPBearer(auto_error=False)
+bearer_dependency = Depends(bearer_scheme)
 
 
 @lru_cache(maxsize=8)
@@ -19,7 +20,7 @@ def get_jwks_client(jwks_url: str) -> PyJWKClient:
 
 
 def get_current_user(
-    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    credentials: HTTPAuthorizationCredentials | None = bearer_dependency,
 ) -> dict[str, Any]:
     """Verify a Supabase access token using the project's published JWKS."""
     if credentials is None or credentials.scheme.lower() != "bearer":
@@ -67,9 +68,12 @@ def get_current_user(
     return claims
 
 
+current_user_dependency = Depends(get_current_user)
+
+
 @router.get("/me")
 def read_current_user(
-    claims: dict[str, Any] = Depends(get_current_user),
+    claims: dict[str, Any] = current_user_dependency,
 ) -> dict[str, str | None]:
     """Return only the verified account identity needed by the client."""
     return {"id": str(claims["sub"]), "email": claims.get("email")}
