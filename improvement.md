@@ -4,12 +4,13 @@
 |---|---|---|---|---|---|---|
 | IMP-001 | Repository has only a minimal README; no application foundation. | High | P0 | In progress | Establish architecture and project docs. | Required docs exist and reflect repository reality. |
 | IMP-002 | No frontend or backend application exists. | High | P2 | In progress | Starter Next.js and FastAPI applications have been scaffolded; run local checks and fix any failures. | Both install, run, lint, test, and build in CI. |
-| IMP-003 | No auth, migrations, or RLS policies exist. | Critical | P3 | Open | Design ownership, migrations, and RLS after data requirements are approved. | Automated cross-user isolation tests pass. |
+| IMP-003 | No auth, migrations, or RLS policies exist. | Critical | P3 | Open | Implement Supabase Auth plus secure anonymous trial accounting, migrations, and RLS after schema review. | Auth flows pass; anonymous allowance cannot be bypassed; cross-user isolation tests pass. |
 | IMP-004 | No provider-independent AI integration exists. | High | P4 | Open | Add provider contract, adapters, normalized errors, timeouts, and bounded retries. | Provider contract tests pass. |
 | IMP-005 | Ten initial languages need measurable quality validation. | High | P5 | Open | Build registry, evaluation corpus, and quality gates. | Per-language suite meets agreed thresholds. |
 | IMP-006 | No automated CI checks exist. | High | P2 | In progress | GitHub Actions workflow added for web lint/typecheck/build and API lint/tests; verify on GitHub Actions. | Required PR checks pass. |
 | IMP-007 | No Render configuration exists. | Medium | P2 | In progress | Initial render.yaml added for web and API; validate Blueprint and staging health checks before deployment. | Blueprint validates; staging health checks pass. |
-| IMP-008 | Product behavior, retention, and commercial model are unspecified. | High | P1 | Blocked | Gather and approve product requirements. | product_spec.md contains approved requirements. |
+| IMP-008 | Product behavior, retention, and commercial model are unspecified. | High | P1 | Partially resolved | Anonymous trial rule approved (2–3 attempts, configurable; proposed default 3). Remaining quotas, retention, pricing, and features require user decisions. | product_spec.md contains approved requirements and open decisions. |
+| IMP-009 | Anonymous trial can be bypassed if counted only in the browser. | High | P3 | Open | Use server-side, tamper-resistant trial identity and atomic successful-attempt accounting with privacy-conscious abuse controls. | Browser edits and concurrent requests cannot exceed the configured allowance. |
 
 ## Audit notes — 2026-12-18
 - Public repository; default branch `main`.
@@ -23,3 +24,9 @@
 - Added GitHub Actions workflow and Render Blueprint.
 - Added local setup, lint, typecheck, test, and build instructions.
 - Execution status: files verified on GitHub; automated checks and Render validation have not yet run.
+
+## Product decision update — 2026-12-18
+- Approved anonymous trial: 2–3 successful transformations, then registration/sign-in is required.
+- Proposed default is 3, configurable server-side; final launch value remains open.
+- Failed/provider-error transformations should not consume an attempt (proposed behavior).
+- P3 implementation must protect the count server-side, handle concurrency, and avoid retaining user text for trial accounting.
