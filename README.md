@@ -1,6 +1,6 @@
 # Mati-Tech Text Humanizer
 
-A multilingual SaaS project for transforming text while preserving meaning, factual details, and user intent. The Next.js/FastAPI foundation and initial Supabase Auth integration are on the development branch.
+A multilingual SaaS project for transforming text while preserving meaning, factual details, and user intent. The Next.js/FastAPI foundation and initial Supabase Auth code are merged into the `main` branch.
 
 **Initial language target:** English, Spanish, Mandarin Chinese, Hindi, Arabic, French, Bengali, Portuguese, Russian, and Urdu. The architecture is designed to add further languages through a registry and quality-evaluation process.
 
@@ -17,7 +17,7 @@ A multilingual SaaS project for transforming text while preserving meaning, fact
 See [AGENT.md](AGENT.md), [architecture.md](architecture.md), and [product_spec.md](product_spec.md).
 
 ## Repository status
-The initial audit found only this README on the default branch. Foundation and P3 work are being developed on `chore/project-foundation` and reviewed in PR #1. The pull request is a draft and has not been merged. Starter application code, CI workflows, and a Render Blueprint are present on that branch; no database migration or production deployment has been applied.
+PR #1 is merged into `main` (merge commit `7e41b0ff13309c2f04b7d82786e7e502da28af3e`). GitHub Actions passed web lint, typecheck, production build, API Ruff, and Pytest. The repository now contains the Next.js/FastAPI foundation and initial Supabase Auth implementation. No Supabase project/database has been configured or changed, no persistent anonymous trial counter exists, and no Render deployment has been performed.
 
 ## Prerequisites
 Planned local development prerequisites:
@@ -68,7 +68,7 @@ ruff check .
 pytest
 ```
 
-GitHub Actions runs the web lint/typecheck/build and API lint/tests on pushes and pull requests. Remote CI has not yet been confirmed green for the current phase.
+GitHub Actions runs the web lint/typecheck/build and API lint/tests on pushes and pull requests. The checks for merged PR #1 passed.
 
 ## Deployment
 Render is the planned hosting platform. A Render Blueprint exists, but no production deployment has been performed or authorized.
@@ -79,3 +79,11 @@ The ten-language target is recorded in [product_spec.md](product_spec.md). It is
 
 ## Authentication
 The /auth page supports Supabase email/password sign-up and sign-in. The API exposes GET /api/v1/auth/me for verified access-token identity. See AUTH_SETUP.md for required Supabase settings. The persistent anonymous trial counter is not yet implemented.
+
+
+## Current implementation status
+
+- **Merged:** project foundation, health endpoint/tests, GitHub Actions CI, Render Blueprint definition, initial Supabase SSR/email-password authentication, API JWT verification, and `/api/v1/auth/me`.
+- **Verified:** PR #1 CI passed (web lint/typecheck/build; API Ruff/Pytest).
+- **Not configured or implemented:** live Supabase project integration, persistent anonymous trial accounting, AI transformation engine, provider adapters, production-quality multilingual registry/evaluations, and production deployment.
+- **Trial policy:** 2 or 3 successful anonymous transformations before registration; configurable server-side, proposed default 3. This policy is approved but not yet enforced by code.
