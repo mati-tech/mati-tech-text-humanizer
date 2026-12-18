@@ -97,8 +97,8 @@ Keep README.md, architecture.md, product_spec.md, improvement.md, and this file 
 ## Roadmap and phase status
 - P0 Repository audit: completed (initial audit; see improvement.md).
 - P1 Product and architecture: technical direction documented; anonymous trial access rule approved, exact count configurable (2 or 3).
-- P2 Project foundation: Next.js and FastAPI starter applications, API health endpoint/test, CI workflow, Render Blueprint, and local setup documentation added. Remote CI has not yet run; deployment has not been validated.
-- P3 Authentication and anonymous trial: Supabase email/password UI, SSR cookie handling, API JWT verification, and auth tests added on the feature branch. Persistent anonymous trial accounting remains open pending selection of the dedicated Supabase project and migration.
+- P2 Project foundation: merged into `main` through PR #1 (merge commit `7e41b0ff13309c2f04b7d82786e7e502da28af3e`). Web lint, typecheck, production build, API Ruff, and Pytest passed in GitHub Actions. Render deployment/Blueprint validation has not been performed.
+- P3 Authentication and anonymous trial: initial Supabase email/password UI, SSR cookie handling, API JWKS JWT verification, `/api/v1/auth/me`, and auth tests are merged into `main` in PR #1. Live Supabase authentication remains unverified because no dedicated project has been selected/configured. Persistent anonymous trial accounting is not implemented and remains blocked on project selection and migration review.
 - P4 AI engine: not started.
 - P5 Multilingual engine: registry design documented; implementation and quality validation not started.
 - P6 Product features: blocked on remaining approved product specification.
@@ -114,3 +114,17 @@ Keep README.md, architecture.md, product_spec.md, improvement.md, and this file 
 - 2026-12-18: Added minimal Next.js App Router shell, FastAPI app/configuration and health route, API health test, GitHub Actions checks, and Render Blueprint on the foundation branch. Added local setup and test commands to README. These files are committed but have not yet been executed locally or validated by GitHub Actions/Render.
 - 2026-12-18: User approved a 2–3 successful anonymous transformation trial followed by mandatory registration. Exact count remains configurable; proposed default is 3.
 - 2026-12-18: Added Supabase SSR browser/server clients, Next.js 15 middleware session refresh, email/password sign-up/sign-in page, FastAPI JWKS-based access-token verification, /api/v1/auth/me, and auth tests. Added AUTH_SETUP.md. No Supabase project was changed because the connected account contains multiple projects and none was confirmed as the text-humanizer project. Persistent trial accounting remains unimplemented pending project selection and migration review. Remote CI and live auth are not yet verified.
+
+
+## Verified repository status — 2026-12-18
+
+- PR #1 (project foundation plus initial Supabase Auth code) is merged into `main`.
+- Merge commit: `7e41b0ff13309c2f04b7d82786e7e502da28af3e`.
+- GitHub Actions passed: web lint, TypeScript typecheck, Next.js production build, API Ruff, and Pytest.
+- No production deployment has been run. No Supabase project/database was modified or configured.
+- The anonymous trial rule is approved: allow 2 or 3 successful anonymous transformations, then require registration/sign-in; proposed configurable default is 3. The server-enforced persistent counter is not implemented.
+- AI transformation/provider adapters, language registry implementation and per-language quality evaluation have not started.
+- Do not describe the app as production-ready or the ten target languages as implemented.
+
+### Documentation update log
+- 2026-12-18: Updated this manifest after PR #1 was merged; corrected branch/CI status and separated merged code from live integration and deployment status.
