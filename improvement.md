@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|---|
 | IMP-001 | Repository has only a minimal README; no application foundation. | High | P0 | In progress | Establish architecture and project docs. | Required docs exist and reflect repository reality. |
 | IMP-002 | No frontend or backend application exists. | High | P2 | In progress | Starter Next.js and FastAPI applications have been scaffolded; run local checks and fix any failures. | Both install, run, lint, test, and build in CI. |
-| IMP-003 | No auth, migrations, or RLS policies exist. | Critical | P3 | Open | Implement Supabase Auth plus secure anonymous trial accounting, migrations, and RLS after schema review. | Auth flows pass; anonymous allowance cannot be bypassed; cross-user isolation tests pass. |
+| IMP-003 | No auth, migrations, or RLS policies exist. | Critical | P3 | In progress | Supabase email/password UI, SSR session handling, and API JWT verification are implemented in code. Add the reviewed trial migration and RLS after the dedicated project is identified. | Live sign-up/sign-in, API token verification, trial concurrency, and cross-user isolation tests pass. |
 | IMP-004 | No provider-independent AI integration exists. | High | P4 | Open | Add provider contract, adapters, normalized errors, timeouts, and bounded retries. | Provider contract tests pass. |
 | IMP-005 | Ten initial languages need measurable quality validation. | High | P5 | Open | Build registry, evaluation corpus, and quality gates. | Per-language suite meets agreed thresholds. |
 | IMP-006 | No automated CI checks exist. | High | P2 | In progress | GitHub Actions workflow added for web lint/typecheck/build and API lint/tests; verify on GitHub Actions. | Required PR checks pass. |
@@ -30,3 +30,14 @@
 - Proposed default is 3, configurable server-side; final launch value remains open.
 - Failed/provider-error transformations should not consume an attempt (proposed behavior).
 - P3 implementation must protect the count server-side, handle concurrency, and avoid retaining user text for trial accounting.
+
+
+## P3 implementation update — 2026-12-18
+- Added Supabase SSR client helpers and Next.js middleware session refresh.
+- Added email/password sign-up and sign-in page.
+- Added FastAPI Supabase JWKS JWT verification and GET /api/v1/auth/me.
+- Added API tests for missing credentials and missing Supabase configuration.
+- Added AUTH_SETUP.md with required project configuration and verification steps.
+- No Supabase database was modified: the connected account has multiple projects and the user has not identified which one belongs to this application.
+- Persistent, atomic anonymous trial accounting is still open; do not claim the 2–3-attempt policy is enforced yet.
+- Code has been written to GitHub but no local build, pytest, remote CI, or live Supabase auth test has been run.
