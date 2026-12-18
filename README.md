@@ -1,6 +1,6 @@
 # Mati-Tech Text Humanizer
 
-A planned multilingual SaaS for transforming text while preserving meaning, factual details, and user intent.
+A multilingual SaaS project for transforming text while preserving meaning, factual details, and user intent. The Next.js/FastAPI foundation and initial Supabase Auth integration are on the development branch.
 
 **Initial language target:** English, Spanish, Mandarin Chinese, Hindi, Arabic, French, Bengali, Portuguese, Russian, and Urdu. The architecture is designed to add further languages through a registry and quality-evaluation process.
 
@@ -17,7 +17,7 @@ A planned multilingual SaaS for transforming text while preserving meaning, fact
 See [AGENT.md](AGENT.md), [architecture.md](architecture.md), and [product_spec.md](product_spec.md).
 
 ## Repository status
-The initial audit found only this README on the default branch. Foundation documentation is being established on `chore/project-foundation`. Application code, migrations, CI workflows, and deployment configuration are not yet present.
+The initial audit found only this README on the default branch. Foundation and P3 work are being developed on `chore/project-foundation` and reviewed in PR #1. The pull request is a draft and has not been merged. Application code, migrations, CI workflows, and deployment configuration are not yet present.
 
 ## Prerequisites
 Planned local development prerequisites:
@@ -68,10 +68,14 @@ ruff check .
 pytest
 ```
 
-GitHub Actions runs the web lint/typecheck/build and API lint/tests on pushes and pull requests. The current web scaffold has no feature tests yet; no product behavior is considered implemented.
+GitHub Actions runs the web lint/typecheck/build and API lint/tests on pushes and pull requests. Remote CI has not yet been confirmed green for the current phase.
 
 ## Deployment
-Render is the planned hosting platform. A Render Blueprint will be added when service roots, build commands, start commands, and health endpoints are established. No production deployment has been performed or authorized.
+Render is the planned hosting platform. A Render Blueprint exists, but no production deployment has been performed or authorized.
 
 ## Product scope
 The ten-language target is recorded in [product_spec.md](product_spec.md). It is not a claim that all ten languages are implemented or quality-certified. Product behavior remains subject to user approval.
+
+
+## Authentication
+The /auth page supports Supabase email/password sign-up and sign-in. The API exposes GET /api/v1/auth/me for verified access-token identity. See AUTH_SETUP.md for required Supabase settings. The persistent anonymous trial counter is not yet implemented.
