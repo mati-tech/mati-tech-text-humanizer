@@ -108,3 +108,13 @@ Render is the target. Planned topology: Next.js web and FastAPI API; worker/cron
 
 ## Open decisions
 Confirm exact anonymous trial count (2 or 3), registered-user quotas, AI provider/model and cost targets, transformation modes, retention/history, language quality thresholds, and commercial model with the user.
+
+
+## P3 authentication implementation notes
+- Next.js uses @supabase/ssr with request-scoped browser/server clients and Next.js 15 middleware for cookie refresh.
+- The web auth page currently supports email/password registration and sign-in.
+- FastAPI validates access-token signature and issuer/audience/expiry claims using the Supabase JWKS endpoint. Only verified sub is used as the account ID.
+- The API currently exposes GET /api/v1/auth/me as a minimal verification endpoint.
+- The API verifier supports asymmetric ES256/RS256 keys. Select an asymmetric signing key in the dedicated Supabase project before connecting the app.
+- Do not use an unrelated Supabase project. The connected account currently shows multiple projects and the text-humanizer project has not been identified; no project has been modified.
+- The persistent anonymous trial counter remains blocked until the dedicated project is identified and a reviewed migration can be prepared/applied. No client-side counter is authoritative.
