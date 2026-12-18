@@ -52,3 +52,12 @@ The user approved a limited anonymous trial followed by registration. Visitors m
 - Exhausted visitors receive a clear registration-required response.
 - Automated tests cover first use, remaining attempts, exhaustion, concurrency, and registration transition.
 - Do not represent a feature as complete until its criteria and tests pass.
+
+
+## Authentication implementation status
+- Supabase email/password sign-up and sign-in UI has been added on the development branch.
+- Supabase SSR cookie clients and session refresh middleware are included.
+- FastAPI exposes GET /api/v1/auth/me, which verifies Supabase JWT signatures and standard claims using the project's JWKS.
+- Authentication requires a dedicated Supabase project URL and an asymmetric signing key (ES256 or RS256) for the API verifier.
+- The anonymous-trial database counter is not implemented yet. It must be atomic, server-enforced, privacy-conscious, and count only successful transformations.
+- The exact launch trial count remains configurable; proposed default is 3.
