@@ -1,1 +1,1 @@
-# mati-tech-text-humanizer
+this is a platform to turn any ai text to human format from any languages using algorithms of human speaking# mati-tech-text-humanizer
