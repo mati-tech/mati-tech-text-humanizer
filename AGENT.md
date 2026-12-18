@@ -85,7 +85,7 @@ Keep README.md, architecture.md, product_spec.md, improvement.md, and this file 
 ## Roadmap and phase status
 - P0 Repository audit: completed (initial audit; see improvement.md).
 - P1 Product and architecture: technical direction documented; product requirements awaiting user input.
-- P2 Project foundation: documentation and environment templates in progress; application scaffolding, CI, and Render Blueprint not yet implemented.
+- P2 Project foundation: documentation and environment templates completed; application scaffolding, CI, health checks, and Render Blueprint remain not implemented.
 - P3 Authentication: not started.
 - P4 AI engine: not started.
 - P5 Multilingual engine: registry design documented; implementation and quality validation not started.
@@ -98,3 +98,5 @@ Keep README.md, architecture.md, product_spec.md, improvement.md, and this file 
 ## Activity log
 - 2026-12-18: Audited public repository; only README.md existed on main.
 - 2026-12-18: Created chore/project-foundation from main for documentation-first foundation work.
+
+- 2026-12-18: Added and re-fetched all foundation documents and environment examples on the feature branch; verified their presence on GitHub.
