@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -56,7 +57,7 @@ export default function AuthPage() {
   return (
     <main className="flex min-h-screen items-center justify-center px-5 py-12">
       <section className="w-full max-w-md rounded-2xl border border-[var(--border)] p-7 shadow-sm">
-        <a href="/" className="text-sm font-semibold tracking-wide text-blue-600">MATI-TECH</a>
+        <Link href="/" className="text-sm font-semibold tracking-wide text-blue-600">MATI-TECH</Link>
         <h1 className="mt-6 text-3xl font-bold tracking-tight">
           {mode === "sign-up" ? "Create your account" : "Welcome back"}
         </h1>
