@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     app_name: str = "Mati-Tech Text Humanizer"
     api_v1_prefix: str = "/api/v1"
     web_origin: str = "http://localhost:3000"
+    supabase_url: str = ""
     log_level: str = "INFO"
 
     model_config = SettingsConfigDict(
