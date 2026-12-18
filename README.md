@@ -29,8 +29,46 @@ Planned local development prerequisites:
 ## Environment
 Use [apps/web/.env.example](apps/web/.env.example) and [apps/api/.env.example](apps/api/.env.example) as templates when scaffolding is added. Never commit real credentials.
 
-## Local development and tests
-Run commands will be documented after package/dependency manifests exist. Intended test stack: Vitest/React Testing Library/Playwright for web and Pytest/HTTPX for API. No application test suite exists yet.
+## Local development
+
+### Web
+```bash
+cd apps/web
+cp .env.example .env.local
+npm install
+npm run dev
+```
+Open http://localhost:3000.
+
+### API
+```bash
+cd apps/api
+python -m venv .venv
+# Activate the virtual environment, then:
+pip install -e ".[dev]"
+cp .env.example .env
+uvicorn app.main:app --reload --port 8000
+```
+API health check: http://localhost:8000/api/v1/health. Interactive API docs are available at http://localhost:8000/docs in development.
+
+## Tests and checks
+
+Web:
+```bash
+cd apps/web
+npm run lint
+npm run typecheck
+npm run build
+```
+
+API:
+```bash
+cd apps/api
+ruff check .
+pytest
+```
+
+GitHub Actions runs the web lint/typecheck/build and API lint/tests on pushes and pull requests. The current web scaffold has no feature tests yet; no product behavior is considered implemented.
 
 ## Deployment
 Render is the planned hosting platform. A Render Blueprint will be added when service roots, build commands, start commands, and health endpoints are established. No production deployment has been performed or authorized.
