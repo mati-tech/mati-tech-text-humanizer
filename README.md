@@ -17,17 +17,17 @@ A multilingual SaaS project for transforming text while preserving meaning, fact
 See [AGENT.md](AGENT.md), [architecture.md](architecture.md), and [product_spec.md](product_spec.md).
 
 ## Repository status
-The initial audit found only this README on the default branch. Foundation and P3 work are being developed on `chore/project-foundation` and reviewed in PR #1. The pull request is a draft and has not been merged. Application code, migrations, CI workflows, and deployment configuration are not yet present.
+The initial audit found only this README on the default branch. Foundation and P3 work are being developed on `chore/project-foundation` and reviewed in PR #1. The pull request is a draft and has not been merged. Starter application code, CI workflows, and a Render Blueprint are present on that branch; no database migration or production deployment has been applied.
 
 ## Prerequisites
 Planned local development prerequisites:
-- Node.js LTS and a package manager (versions to be pinned when the web app is scaffolded).
+- Node.js 22 and npm.
 - Python 3.11+ (exact supported version to be pinned with the API project).
 - A Supabase project for integrated authentication/database development.
 - Credentials only for the AI provider selected for local development.
 
 ## Environment
-Use [apps/web/.env.example](apps/web/.env.example) and [apps/api/.env.example](apps/api/.env.example) as templates when scaffolding is added. Never commit real credentials.
+Use [apps/web/.env.example](apps/web/.env.example) and [apps/api/.env.example](apps/api/.env.example) as templates. Never commit real credentials.
 
 ## Local development
 
