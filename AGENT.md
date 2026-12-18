@@ -3,13 +3,23 @@
 ## Product purpose
 Build a public, production-grade SaaS for transforming user-provided text while preserving meaning, facts, names, numbers, citations, URLs, and technical terminology. The initial launch target is ten languages: English (en), Spanish (es), Mandarin Chinese (zh), Hindi (hi), Arabic (ar), French (fr), Bengali (bn), Portuguese (pt), Russian (ru), and Urdu (ur). This is an initial scope, not a permanent language limit.
 
-Do not claim guaranteed AI-detector evasion or guaranteed human authorship. Do not invent product features, pricing, retention rules, or user journeys. Await user approval for product requirements.
+Do not claim guaranteed AI-detector evasion or guaranteed human authorship. Do not invent product features, pricing, retention rules, or user journeys. Follow the approved access rule below.
+
+## Approved access rule
+- Visitors can try the humanizer without registering for 2–3 successful transformations.
+- The trial allowance must be configurable server-side; proposed default is 3, but final launch count (2 or 3) remains open.
+- After exhausting the anonymous allowance, visitors must register or sign in before further transformations.
+- Failed/provider-error transformations should not consume an attempt (proposed behavior).
+- Do not trust client-side counters; enforce limits atomically in the API.
+- Do not persist submitted text just to count attempts. Use minimal privacy-conscious trial accounting and define retention.
+- Do not use invasive fingerprinting. Add reasonable rate limiting/abuse protection.
+- Registration does not silently reset the trial allowance. Registered-user quotas are separate and not yet specified.
 
 ## Current repository state
 - Default branch: main.
 - Foundation work branch: chore/project-foundation.
 - Initial audit found only README.md; no application code, migrations, CI workflows, or Render configuration.
-- Product requirements are not finalized.
+- Product requirements are partially approved; see product_spec.md.
 - No production deployment is authorized by this document.
 
 ## Approved technical direction
@@ -38,13 +48,15 @@ Define a small provider contract for generation, normalized errors, timeouts, an
 
 Transformation pipeline (proposed architecture, subject to product requirements):
 1. Validate size and request settings.
-2. Detect or validate source language.
-3. Validate target language and capability status.
-4. Build versioned, language-aware instructions.
-5. Call the configured provider.
-6. Validate output structure and completeness.
-7. Run language, protected-span, and semantic quality checks.
-8. Return output and safe metadata.
+2. Verify account identity or anonymous trial eligibility.
+3. Detect or validate source language.
+4. Validate target language and capability status.
+5. Build versioned, language-aware instructions.
+6. Call the configured provider.
+7. Validate output structure and completeness.
+8. Run language, protected-span, and semantic quality checks.
+9. Atomically consume an anonymous attempt only after success and return remaining attempts.
+10. Return output and safe metadata.
 
 Similarity scores are signals, not proof of meaning preservation. Never treat a detector score as the primary quality metric.
 
@@ -84,21 +96,20 @@ Keep README.md, architecture.md, product_spec.md, improvement.md, and this file 
 
 ## Roadmap and phase status
 - P0 Repository audit: completed (initial audit; see improvement.md).
-- P1 Product and architecture: technical direction documented; product requirements awaiting user input.
+- P1 Product and architecture: technical direction documented; anonymous trial access rule approved, exact count configurable (2 or 3).
 - P2 Project foundation: Next.js and FastAPI starter applications, API health endpoint/test, CI workflow, Render Blueprint, and local setup documentation added. Remote CI has not yet run; deployment has not been validated.
-- P3 Authentication: not started.
+- P3 Authentication and anonymous trial: design approved; implementation not started.
 - P4 AI engine: not started.
 - P5 Multilingual engine: registry design documented; implementation and quality validation not started.
-- P6 Product features: blocked on approved product specification.
+- P6 Product features: blocked on remaining approved product specification.
 - P7 User data/history: blocked on approved retention and history requirements.
-- P8 Usage/commercial features: not specified.
+- P8 Usage/commercial features: registered-user quotas and billing not specified.
 - P9 Security/optimization: requirements documented; implementation not started.
 - P10 Deployment/release: not started; production deployment not authorized.
 
 ## Activity log
 - 2026-12-18: Audited public repository; only README.md existed on main.
 - 2026-12-18: Created chore/project-foundation from main for documentation-first foundation work.
-
-- 2026-12-18: Added and re-fetched all foundation documents and environment examples on the feature branch; verified their presence on GitHub.
-
-- 2026-12-18: Added minimal Next.js App Router shell, FastAPI app/configuration and health route, API health test, GitHub Actions checks, and Render Blueprint on the foundation branch. Added local setup and test commands to README. These files are committed but have not yet been executed in a local environment or validated by GitHub Actions/Render.
+- 2026-12-18: Added and re-fetched foundation documents and environment examples on the feature branch; verified their presence on GitHub.
+- 2026-12-18: Added minimal Next.js App Router shell, FastAPI app/configuration and health route, API health test, GitHub Actions checks, and Render Blueprint on the foundation branch. Added local setup and test commands to README. These files are committed but have not yet been executed locally or validated by GitHub Actions/Render.
+- 2026-12-18: User approved a 2–3 successful anonymous transformation trial followed by mandatory registration. Exact count remains configurable; proposed default is 3. Updated product and architecture requirements; P3 implementation is next.
