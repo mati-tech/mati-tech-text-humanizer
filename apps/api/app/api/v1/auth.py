@@ -1,15 +1,21 @@
+from functools import lru_cache
 from typing import Any
 
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jwt.exceptions import PyJWKClientError, PyJWTError
 from jwt import PyJWKClient
+from jwt.exceptions import PyJWKClientError, PyJWTError
 
 from app.core.config import get_settings
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 bearer_scheme = HTTPBearer(auto_error=False)
+
+
+@lru_cache(maxsize=8)
+def get_jwks_client(jwks_url: str) -> PyJWKClient:
+    return PyJWKClient(jwks_url)
 
 
 def get_current_user(
@@ -34,7 +40,7 @@ def get_current_user(
     jwks_url = f"{project_url}/auth/v1/.well-known/jwks.json"
 
     try:
-        signing_key = PyJWKClient(jwks_url).get_signing_key_from_jwt(
+        signing_key = get_jwks_client(jwks_url).get_signing_key_from_jwt(
             credentials.credentials
         )
         claims = jwt.decode(
