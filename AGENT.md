@@ -85,7 +85,7 @@ Keep README.md, architecture.md, product_spec.md, improvement.md, and this file 
 ## Roadmap and phase status
 - P0 Repository audit: completed (initial audit; see improvement.md).
 - P1 Product and architecture: technical direction documented; product requirements awaiting user input.
-- P2 Project foundation: documentation and environment templates completed; application scaffolding, CI, health checks, and Render Blueprint remain not implemented.
+- P2 Project foundation: Next.js and FastAPI starter applications, API health endpoint/test, CI workflow, Render Blueprint, and local setup documentation added. Remote CI has not yet run; deployment has not been validated.
 - P3 Authentication: not started.
 - P4 AI engine: not started.
 - P5 Multilingual engine: registry design documented; implementation and quality validation not started.
@@ -100,3 +100,5 @@ Keep README.md, architecture.md, product_spec.md, improvement.md, and this file 
 - 2026-12-18: Created chore/project-foundation from main for documentation-first foundation work.
 
 - 2026-12-18: Added and re-fetched all foundation documents and environment examples on the feature branch; verified their presence on GitHub.
+
+- 2026-12-18: Added minimal Next.js App Router shell, FastAPI app/configuration and health route, API health test, GitHub Actions checks, and Render Blueprint on the foundation branch. Added local setup and test commands to README. These files are committed but have not yet been executed in a local environment or validated by GitHub Actions/Render.
